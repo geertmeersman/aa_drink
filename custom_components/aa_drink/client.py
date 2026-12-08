@@ -12,7 +12,6 @@ from .const import (
     ALL_FAILED_CODES_URL,
     BASE_HEADERS,
     CALLBACKS_URL,
-    DASHBOARD_URL,
     LOGIN_URL,
     REQUEST_TIMEOUT,
 )

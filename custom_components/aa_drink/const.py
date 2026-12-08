@@ -1,7 +1,7 @@
 """Constants used by AA Drink."""
 
-from datetime import timedelta
 import json
+from datetime import timedelta
 from pathlib import Path
 from typing import Final
 

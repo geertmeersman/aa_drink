@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 import logging
+from datetime import datetime
 
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceEntryType
@@ -49,7 +49,7 @@ class AADrinkEntity(CoordinatorEntity[AADrinkDataUpdateCoordinator]):
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
         if self.coordinator.data:
-            for key, item in self.coordinator.data.items():
+            for item in self.coordinator.data.values():
                 if self._key == item.key:
                     self.last_synced = datetime.now()
                     self._item = item

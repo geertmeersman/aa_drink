@@ -1,16 +1,20 @@
 """Config flow to configure the AA Drink integration."""
 
-from abc import ABC, abstractmethod
 import logging
+from abc import ABC, abstractmethod
 from typing import Any
 
+import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import FlowHandler, FlowResult
-from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 from homeassistant.helpers.typing import UNDEFINED
-import voluptuous as vol
 
 from .client import AADrinkClient
 from .const import DOMAIN, NAME
@@ -64,7 +68,7 @@ class AADrinkCommonFlow(ABC, FlowHandler):
                 errors["base"] = "invalid_auth"
             except AADrinkServiceException:
                 errors["base"] = "service_error"
-            except Exception as exception:
+            except Exception as exception:  # noqa: BLE001
                 _LOGGER.debug(exception)
                 errors["base"] = "unknown"
 
