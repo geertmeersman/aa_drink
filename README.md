@@ -1,4 +1,4 @@
-<img src="https://github.com/geertmeersman/aa_drink/raw/main/images/brand/logo.png"
+<img src="https://github.com/geertmeersman/aa_drink/raw/main/custom_components/aa_drink/brand/logo.png"
      alt="AA Drink Logo"
      align="right"
      style="width: 200px; margin-right: 10px;" />
