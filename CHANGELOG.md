@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.0.1](https://github.com/geertmeersman/aa_drink/tree/v1.0.1) (2026-12-08)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.0.0...v1.0.1)
+
+**Merged pull requests:**
+
+- fix: replace deprecated UNDEFINED with Undefined from homeassistant.helpers.typing [\#1](https://github.com/geertmeersman/aa_drink/pull/1) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.0.0](https://github.com/geertmeersman/aa_drink/tree/v1.0.0) (2026-12-08)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v0.0.1...v1.0.0)
