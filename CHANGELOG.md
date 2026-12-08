@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.0.0](https://github.com/geertmeersman/aa_drink/tree/v1.0.0) (2026-12-08)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v0.0.1...v1.0.0)
+
 ## [v0.0.1](https://github.com/geertmeersman/aa_drink/tree/v0.0.1) (2026-12-08)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/b3fd0aa050a6e715b8bc4f602155dcbd7a413aac...v0.0.1)
