@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "connection_init": {
+        "title": "AA Drink",
+        "description": "Enter your AA Drink login credentials.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials.",
+      "service_error": "AA Drink service error.",
+      "unknown": "Unknown error."
+    },
+    "abort": {
+      "already_configured": "Account is already configured."
+    }
+  }
+}

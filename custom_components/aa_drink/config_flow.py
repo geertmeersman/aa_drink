@@ -1,0 +1,138 @@
+"""Config flow to configure the AA Drink integration."""
+
+from abc import ABC, abstractmethod
+import logging
+from typing import Any
+
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
+from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
+from homeassistant.core import callback
+from homeassistant.data_entry_flow import FlowHandler, FlowResult
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers.typing import UNDEFINED
+import voluptuous as vol
+
+from .client import AADrinkClient
+from .const import DOMAIN, NAME
+from .exceptions import AADrinkServiceException, BadCredentialsException
+from .models import AADrinkConfigEntryData
+
+_LOGGER = logging.getLogger(__name__)
+
+DEFAULT_ENTRY_DATA = AADrinkConfigEntryData(email=None, password=None)
+
+
+class AADrinkCommonFlow(ABC, FlowHandler):
+    """Base class for AA Drink flows."""
+
+    def __init__(self, initial_data: AADrinkConfigEntryData) -> None:
+        """Initialize AADrinkCommonFlow."""
+        self.initial_data = initial_data
+        self.new_entry_data = AADrinkConfigEntryData()
+        self.new_title: str | None = None
+
+    @abstractmethod
+    def finish_flow(self) -> FlowResult:
+        """Finish the flow."""
+
+    def new_data(self):
+        """Construct new data."""
+        return DEFAULT_ENTRY_DATA | self.initial_data | self.new_entry_data
+
+    async def async_validate_input(self, user_input: dict[str, Any]) -> dict:
+        """Validate user credentials."""
+        client = AADrinkClient(
+            email=user_input[CONF_EMAIL],
+            password=user_input[CONF_PASSWORD],
+        )
+        return await self.hass.async_add_executor_job(client.login)
+
+    async def async_step_connection_init(self, user_input: dict | None = None) -> FlowResult:
+        """Handle connection configuration."""
+        errors: dict = {}
+
+        if user_input is not None:
+            user_input = self.new_data() | user_input
+            try:
+                user_info = await self.async_validate_input(user_input)
+                self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
+                self.new_entry_data |= user_input
+                await self.async_set_unique_id(f"{DOMAIN}_{user_input[CONF_EMAIL]}")
+                self._abort_if_unique_id_configured()
+                return self.finish_flow()
+            except BadCredentialsException:
+                errors["base"] = "invalid_auth"
+            except AADrinkServiceException:
+                errors["base"] = "service_error"
+            except Exception as exception:
+                _LOGGER.debug(exception)
+                errors["base"] = "unknown"
+
+        fields = {
+            vol.Required(CONF_EMAIL): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.EMAIL, autocomplete="email")
+            ),
+            vol.Required(CONF_PASSWORD): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="current-password")
+            ),
+        }
+        return self.async_show_form(
+            step_id="connection_init",
+            data_schema=vol.Schema(fields),
+            errors=errors,
+        )
+
+
+class AADrinkOptionsFlow(AADrinkCommonFlow, OptionsFlow):
+    """Handle AA Drink options."""
+
+    def __init__(self, config_entry: ConfigEntry) -> None:
+        """Initialize AA Drink options flow."""
+        super().__init__(initial_data=config_entry.data)
+
+    @callback
+    def finish_flow(self) -> FlowResult:
+        """Update the ConfigEntry and finish the flow."""
+        new_data = DEFAULT_ENTRY_DATA | self.initial_data | self.new_entry_data
+        if self.config_entry:
+            self.hass.config_entries.async_update_entry(
+                self.config_entry,
+                data=new_data,
+                title=self.new_title or UNDEFINED,
+            )
+            self.hass.async_create_task(
+                self.hass.config_entries.async_reload(self._config_entry_id)
+            )
+        return self.async_create_entry(title="", data={})
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        """Manage AA Drink options."""
+        return await self.async_step_connection_init(user_input)
+
+
+class AADrinkConfigFlow(AADrinkCommonFlow, ConfigFlow, domain=DOMAIN):
+    """Handle a config flow for AA Drink."""
+
+    VERSION = 1
+
+    def __init__(self) -> None:
+        """Initialize AA Drink Config Flow."""
+        super().__init__(initial_data=DEFAULT_ENTRY_DATA)
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> AADrinkOptionsFlow:
+        """Get the options flow for this handler."""
+        return AADrinkOptionsFlow(config_entry)
+
+    @callback
+    def finish_flow(self) -> FlowResult:
+        """Create the ConfigEntry."""
+        return self.async_create_entry(
+            title=self.new_title or NAME,
+            data=DEFAULT_ENTRY_DATA | self.new_entry_data,
+        )
+
+    async def async_step_user(self, user_input: dict | None = None) -> FlowResult:
+        """Handle a flow initialized by the user."""
+        return await self.async_step_connection_init(user_input)

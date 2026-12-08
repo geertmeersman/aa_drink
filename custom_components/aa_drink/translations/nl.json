@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "connection_init": {
+        "title": "AA Drink",
+        "description": "Voer je AA Drink inloggegevens in.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ongeldige inloggegevens.",
+      "service_error": "Servicefout bij AA Drink.",
+      "unknown": "Onbekende fout."
+    },
+    "abort": {
+      "already_configured": "Account is al geconfigureerd."
+    }
+  }
+}

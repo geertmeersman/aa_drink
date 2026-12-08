@@ -1,0 +1,86 @@
+"""AA Drink integration."""
+
+from __future__ import annotations
+
+import logging
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from requests.exceptions import ConnectionError
+
+from .client import AADrinkClient
+from .const import COORDINATOR_UPDATE_INTERVAL, DOMAIN, PLATFORMS
+from .exceptions import AADrinkException, AADrinkServiceException
+from .models import AADrinkItem
+
+_LOGGER = logging.getLogger(__name__)
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Set up AA Drink from a config entry."""
+    hass.data.setdefault(DOMAIN, {})
+
+    client = AADrinkClient(
+        email=entry.data[CONF_EMAIL],
+        password=entry.data[CONF_PASSWORD],
+    )
+
+    dev_reg = dr.async_get(hass)
+    hass.data[DOMAIN][entry.entry_id] = coordinator = AADrinkDataUpdateCoordinator(
+        hass,
+        config_entry=entry,
+        dev_reg=dev_reg,
+        client=client,
+    )
+
+    await coordinator.async_config_entry_first_refresh()
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Unload a config entry."""
+    if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        hass.data[DOMAIN].pop(entry.entry_id)
+    return unload_ok
+
+
+class AADrinkDataUpdateCoordinator(DataUpdateCoordinator):
+    """Data update coordinator for AA Drink."""
+
+    data: dict[str, AADrinkItem]
+    config_entry: ConfigEntry
+
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        config_entry: ConfigEntry,
+        dev_reg: dr.DeviceRegistry,
+        client: AADrinkClient,
+    ) -> None:
+        """Initialize coordinator."""
+        super().__init__(
+            hass,
+            _LOGGER,
+            name=DOMAIN,
+            update_interval=COORDINATOR_UPDATE_INTERVAL,
+            config_entry=config_entry,
+        )
+        self._device_registry = dev_reg
+        self.client = client
+
+    async def _async_update_data(self) -> dict | None:
+        """Update data."""
+        try:
+            return await self.hass.async_add_executor_job(self.client.fetch_data)
+        except ConnectionError as exception:
+            raise UpdateFailed(f"ConnectionError {exception}") from exception
+        except AADrinkServiceException as exception:
+            raise UpdateFailed(f"AADrinkServiceException {exception}") from exception
+        except AADrinkException as exception:
+            raise UpdateFailed(f"AADrinkException {exception}") from exception
+        except Exception as exception:
+            raise UpdateFailed(f"Exception {exception}") from exception
