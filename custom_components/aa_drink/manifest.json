@@ -1,6 +1,7 @@
 {
   "domain": "aa_drink",
   "name": "AA Drink",
+  "categories": ["health_wellbeing"],
   "codeowners": ["@geertmeersman"],
   "config_flow": true,
   "dependencies": [],
@@ -9,6 +10,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/geertmeersman/aa_drink/issues",
   "requirements": [],
-  "categories": ["health_wellbeing"],
   "version": "v1.0.0"
 }
