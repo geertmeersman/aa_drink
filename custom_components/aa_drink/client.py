@@ -12,6 +12,7 @@ from .const import (
     ALL_FAILED_CODES_URL,
     BASE_HEADERS,
     CALLBACKS_URL,
+    CLAIM_URL,
     LOGIN_URL,
     REQUEST_TIMEOUT,
 )
@@ -76,6 +77,22 @@ class AADrinkClient:
         if r.status_code != 200:
             raise AADrinkServiceException(f"HTTP {r.status_code} for {url}")
         return r.json()
+
+    def claim_activities(self) -> list[dict]:
+        """Claim all claimable activities. Returns list of claim results."""
+        callbacks = self._get_json(CALLBACKS_URL)
+        claimable = [c for c in callbacks if not c.get("claimed") and not c.get("expired", False)]
+        results = []
+        for callback in claimable:
+            r = self.session.post(
+                CLAIM_URL,
+                json={"callback_type": callback["type"], "callback_id": callback["id"]},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if r.status_code == 401:
+                raise BadCredentialsException("Session expired")
+            results.append(r.json())
+        return results
 
     def fetch_data(self) -> dict:
         """Fetch all AA Drink data."""
