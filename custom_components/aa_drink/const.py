@@ -7,7 +7,7 @@ from typing import Final
 
 from homeassistant.const import Platform
 
-PLATFORMS: Final = [Platform.SENSOR]
+PLATFORMS: Final = [Platform.SENSOR, Platform.BUTTON]
 
 ATTRIBUTION: Final = "Data provided by AA Drink"
 
@@ -21,6 +21,7 @@ DASHBOARD_URL = f"{BASE_URL}/user/dashboard"
 ALL_COINS_URL = f"{BASE_URL}/user/all-coins"
 ALL_FAILED_CODES_URL = f"{BASE_URL}/user/all-failed-codes"
 CALLBACKS_URL = f"{BASE_URL}/user/callbacks"
+CLAIM_URL = f"{BASE_URL}/user/callbacks/claim"
 
 COORDINATOR_UPDATE_INTERVAL = timedelta(minutes=30)
 CONNECTION_RETRY = 3
