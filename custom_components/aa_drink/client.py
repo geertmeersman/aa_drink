@@ -13,6 +13,7 @@ from .const import (
     BASE_HEADERS,
     CALLBACKS_URL,
     CLAIM_URL,
+    DASHBOARD_URL,
     LOGIN_URL,
     REQUEST_TIMEOUT,
 )
@@ -23,7 +24,14 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def _format_key(value: str) -> str:
-    return value.lower().replace(" ", "_").replace("-", "_").replace("@", "_").replace(".", "_").replace("+", "_")
+    return (
+        value.lower()
+        .replace(" ", "_")
+        .replace("-", "_")
+        .replace("@", "_")
+        .replace(".", "_")
+        .replace("+", "_")
+    )
 
 
 class AADrinkClient:
@@ -49,7 +57,11 @@ class AADrinkClient:
 
         r2 = self.session.post(
             LOGIN_URL,
-            data={"_token": token_el.get("value"), "email": self.email, "password": self.password},
+            data={
+                "_token": token_el.get("value"),
+                "email": self.email,
+                "password": self.password,
+            },
             timeout=REQUEST_TIMEOUT,
             allow_redirects=True,
         )
@@ -78,20 +90,43 @@ class AADrinkClient:
             raise AADrinkServiceException(f"HTTP {r.status_code} for {url}")
         return r.json()
 
+    def _get_csrf_token(self, url: str) -> str | None:
+        """Fetch a page and extract the CSRF token."""
+        r = self.session.get(url, timeout=REQUEST_TIMEOUT)
+        soup = BeautifulSoup(r.text, "html.parser")
+        token_el = soup.find("meta", {"name": "csrf-token"})
+        if token_el:
+            return token_el.get("content")
+        token_el = soup.find("input", {"name": "_token"})
+        return token_el.get("value") if token_el else None
+
     def claim_activities(self) -> list[dict]:
         """Claim all claimable activities. Returns list of claim results."""
+        self.login()
+        csrf_token = self._get_csrf_token(DASHBOARD_URL)
+        _LOGGER.debug("[claim_activities] csrf_token=%s", csrf_token)
         callbacks = self._get_json(CALLBACKS_URL)
-        claimable = [c for c in callbacks if not c.get("claimed") and not c.get("expired", False)]
+        claimable = [
+            c for c in callbacks if not c.get("claimed") and not c.get("expired", False)
+        ]
         results = []
+        headers = {"X-CSRF-TOKEN": csrf_token} if csrf_token else {}
         for callback in claimable:
             r = self.session.post(
                 CLAIM_URL,
                 json={"callback_type": callback["type"], "callback_id": callback["id"]},
+                headers=headers,
                 timeout=REQUEST_TIMEOUT,
             )
             if r.status_code == 401:
                 raise BadCredentialsException("Session expired")
-            results.append(r.json())
+            _LOGGER.debug(
+                "[claim_activities] status=%s body=%s", r.status_code, r.text[:200]
+            )
+            try:
+                results.append(r.json())
+            except Exception:
+                results.append({"status": r.status_code})
         return results
 
     def fetch_data(self) -> dict:
@@ -172,7 +207,9 @@ class AADrinkClient:
         )
 
         callbacks = self._get_json(CALLBACKS_URL)
-        claimable = [c for c in callbacks if not c.get("claimed") and not c.get("expired", False)]
+        claimable = [
+            c for c in callbacks if not c.get("claimed") and not c.get("expired", False)
+        ]
         claimed = [c for c in callbacks if c.get("claimed")]
 
         key = f"{name_key}_activities_claimable"
