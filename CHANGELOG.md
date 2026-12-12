@@ -1,5 +1,15 @@
 # Changelog
 
+## [v1.1.0](https://github.com/geertmeersman/aa_drink/tree/v1.1.0) (2026-12-12)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.0.1...v1.1.0)
+
+**Merged pull requests:**
+
+- fix: add CSRF token and re-login before claiming activities [\#4](https://github.com/geertmeersman/aa_drink/pull/4) ([geertmeersman](https://github.com/geertmeersman))
+- fix: set minimum HA version 2025.12.0 in manifest, remove VERSION file [\#3](https://github.com/geertmeersman/aa_drink/pull/3) ([geertmeersman](https://github.com/geertmeersman))
+- feat: implement claim activities functionality in AA Drink integration [\#2](https://github.com/geertmeersman/aa_drink/pull/2) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.0.1](https://github.com/geertmeersman/aa_drink/tree/v1.0.1) (2026-12-08)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.0.0...v1.0.1)
