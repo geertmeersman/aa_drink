@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
+import shutil
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
@@ -17,6 +19,29 @@ from .exceptions import AADrinkException, AADrinkServiceException
 from .models import AADrinkItem
 
 _LOGGER = logging.getLogger(__name__)
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Set up AA Drink integration."""
+    await hass.async_add_executor_job(_install_blueprints, hass)
+    return True
+
+
+def _install_blueprints(hass: HomeAssistant) -> None:
+    """Copy bundled blueprints to the HA blueprints folder."""
+    src = Path(__file__).parent / "blueprints"
+    dst = Path(hass.config.config_dir) / "blueprints"
+    if not src.exists():
+        return
+    for blueprint in src.rglob("*.yaml"):
+        relative = blueprint.relative_to(src)
+        target = dst / relative
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(blueprint, target)
+            _LOGGER.debug("Installed blueprint: %s", relative)
+        else:
+            _LOGGER.debug("Blueprint already exists, skipping: %s", relative)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
