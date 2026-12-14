@@ -36,12 +36,12 @@ def _install_blueprints(hass: HomeAssistant) -> None:
     for blueprint in src.rglob("*.yaml"):
         relative = blueprint.relative_to(src)
         target = dst / relative
-        if not target.exists():
+        if not target.exists() or blueprint.read_bytes() != target.read_bytes():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(blueprint, target)
-            _LOGGER.debug("Installed blueprint: %s", relative)
+            _LOGGER.debug("Installed/updated blueprint: %s", relative)
         else:
-            _LOGGER.debug("Blueprint already exists, skipping: %s", relative)
+            _LOGGER.debug("Blueprint already up to date, skipping: %s", relative)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
