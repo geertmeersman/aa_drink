@@ -9,16 +9,23 @@ import shutil
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from requests.exceptions import ConnectionError
 
 from .client import AADrinkClient
 from .const import COORDINATOR_UPDATE_INTERVAL, DOMAIN, PLATFORMS
-from .exceptions import AADrinkException, AADrinkServiceException
+from .exceptions import (
+    AADrinkException,
+    AADrinkServiceException,
+    BadCredentialsException,
+)
 from .models import AADrinkItem
 
 _LOGGER = logging.getLogger(__name__)
+STORAGE_VERSION = 1
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -61,8 +68,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         client=client,
     )
 
-    await coordinator.async_config_entry_first_refresh()
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await coordinator.async_load_stored_data()
+    if coordinator.data:
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        hass.async_create_task(coordinator.async_request_refresh())
+    else:
+        await coordinator.async_config_entry_first_refresh()
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
 
@@ -96,11 +108,25 @@ class AADrinkDataUpdateCoordinator(DataUpdateCoordinator):
         )
         self._device_registry = dev_reg
         self.client = client
+        self._store = Store(
+            hass, STORAGE_VERSION, f"{DOMAIN}.{config_entry.entry_id}.data"
+        )
+
+    async def async_load_stored_data(self) -> None:
+        """Load persisted data from storage into self.data on startup."""
+        stored = await self._store.async_load()
+        if isinstance(stored, dict):
+            self.data = {k: AADrinkItem(**v) for k, v in stored.items()}
+            _LOGGER.debug("Loaded %d items from storage", len(self.data))
 
     async def _async_update_data(self) -> dict | None:
         """Update data."""
         try:
-            return await self.hass.async_add_executor_job(self.client.fetch_data)
+            data = await self.hass.async_add_executor_job(self.client.fetch_data)
+            await self._store.async_save({k: vars(v) for k, v in data.items()})
+            return data
+        except BadCredentialsException as exception:
+            raise ConfigEntryAuthFailed(exception) from exception
         except ConnectionError as exception:
             raise UpdateFailed(f"ConnectionError {exception}") from exception
         except AADrinkServiceException as exception:

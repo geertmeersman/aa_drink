@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Konto ist bereits konfiguriert."
+      "already_configured": "Konto ist bereits konfiguriert.",
+      "reauth_successful": "Die erneute Authentifizierung war erfolgreich."
     },
     "error": {
       "invalid_auth": "Ung\u00fcltige Anmeldedaten.",
@@ -16,6 +17,14 @@
         },
         "description": "Geben Sie Ihre AA Drink Anmeldedaten ein.",
         "title": "AA Drink"
+      },
+      "reauth_confirm": {
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "description": "Ihre Sitzung ist abgelaufen. Bitte geben Sie Ihre Anmeldedaten erneut ein.",
+        "title": "AA Drink erneut authentifizieren"
       }
     }
   },
@@ -46,6 +55,23 @@
       },
       "transactions": {
         "name": "Transaktionen"
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_auth": "Ung\u00fcltige Anmeldedaten.",
+      "service_error": "AA Drink Servicefehler.",
+      "unknown": "Unbekannter Fehler."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "description": "Aktualisieren Sie Ihre AA Drink Anmeldedaten.",
+        "title": "AA Drink"
       }
     }
   }

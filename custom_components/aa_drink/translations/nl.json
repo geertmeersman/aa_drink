@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Account is al geconfigureerd."
+      "already_configured": "Account is al geconfigureerd.",
+      "reauth_successful": "Herverificatie was succesvol."
     },
     "error": {
       "invalid_auth": "Ongeldige inloggegevens.",
@@ -16,6 +17,14 @@
         },
         "description": "Voer je AA Drink inloggegevens in.",
         "title": "AA Drink"
+      },
+      "reauth_confirm": {
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "description": "Je sessie is verlopen. Voer je inloggegevens opnieuw in.",
+        "title": "AA Drink herverificatie"
       }
     }
   },
@@ -46,6 +55,23 @@
       },
       "transactions": {
         "name": "Transacties"
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_auth": "Ongeldige inloggegevens.",
+      "service_error": "Servicefout bij AA Drink.",
+      "unknown": "Onbekende fout."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "description": "Werk je AA Drink inloggegevens bij.",
+        "title": "AA Drink"
       }
     }
   }

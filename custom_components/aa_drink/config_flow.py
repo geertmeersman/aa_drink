@@ -1,10 +1,9 @@
 """Config flow to configure the AA Drink integration."""
 
-import logging
 from abc import ABC, abstractmethod
+import logging
 from typing import Any
 
-import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import callback
@@ -15,6 +14,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 from homeassistant.helpers.typing import Undefined
+import voluptuous as vol
 
 from .client import AADrinkClient
 from .const import DOMAIN, NAME
@@ -51,7 +51,9 @@ class AADrinkCommonFlow(ABC, FlowHandler):
         )
         return await self.hass.async_add_executor_job(client.login)
 
-    async def async_step_connection_init(self, user_input: dict | None = None) -> FlowResult:
+    async def async_step_connection_init(
+        self, user_input: dict | None = None
+    ) -> FlowResult:
         """Handle connection configuration."""
         errors: dict = {}
 
@@ -61,8 +63,6 @@ class AADrinkCommonFlow(ABC, FlowHandler):
                 user_info = await self.async_validate_input(user_input)
                 self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
                 self.new_entry_data |= user_input
-                await self.async_set_unique_id(f"{DOMAIN}_{user_input[CONF_EMAIL]}")
-                self._abort_if_unique_id_configured()
                 return self.finish_flow()
             except BadCredentialsException:
                 errors["base"] = "invalid_auth"
@@ -77,7 +77,9 @@ class AADrinkCommonFlow(ABC, FlowHandler):
                 TextSelectorConfig(type=TextSelectorType.EMAIL, autocomplete="email")
             ),
             vol.Required(CONF_PASSWORD): TextSelector(
-                TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="current-password")
+                TextSelectorConfig(
+                    type=TextSelectorType.PASSWORD, autocomplete="current-password"
+                )
             ),
         }
         return self.async_show_form(
@@ -109,9 +111,50 @@ class AADrinkOptionsFlow(AADrinkCommonFlow, OptionsFlow):
             )
         return self.async_create_entry(title="", data={})
 
-    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
         """Manage AA Drink options."""
         return await self.async_step_connection_init(user_input)
+
+    async def async_step_connection_init(
+        self, user_input: dict | None = None
+    ) -> FlowResult:
+        """Handle connection configuration."""
+        errors: dict = {}
+
+        if user_input is not None:
+            user_input = self.new_data() | user_input
+            try:
+                user_info = await self.async_validate_input(user_input)
+                self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
+                self.new_entry_data |= user_input
+                return self.finish_flow()
+            except BadCredentialsException:
+                errors["base"] = "invalid_auth"
+            except AADrinkServiceException:
+                errors["base"] = "service_error"
+            except Exception as exception:  # noqa: BLE001
+                _LOGGER.debug(exception)
+                errors["base"] = "unknown"
+
+        fields = {
+            vol.Required(
+                CONF_EMAIL, default=self.initial_data.get(CONF_EMAIL, "")
+            ): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.EMAIL, autocomplete="email")
+            ),
+            vol.Required(CONF_PASSWORD): TextSelector(
+                TextSelectorConfig(
+                    type=TextSelectorType.PASSWORD, autocomplete="current-password"
+                )
+            ),
+        }
+        return self.async_show_form(
+            step_id="connection_init",
+            data_schema=vol.Schema(fields),
+            errors=errors,
+        )
 
 
 class AADrinkConfigFlow(AADrinkCommonFlow, ConfigFlow, domain=DOMAIN):
@@ -140,3 +183,92 @@ class AADrinkConfigFlow(AADrinkCommonFlow, ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict | None = None) -> FlowResult:
         """Handle a flow initialized by the user."""
         return await self.async_step_connection_init(user_input)
+
+    async def async_step_connection_init(
+        self, user_input: dict | None = None
+    ) -> FlowResult:
+        """Handle connection configuration with unique_id check."""
+        errors: dict = {}
+
+        if user_input is not None:
+            user_input = self.new_data() | user_input
+            try:
+                user_info = await self.async_validate_input(user_input)
+                self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
+                self.new_entry_data |= user_input
+                await self.async_set_unique_id(f"{DOMAIN}_{user_input[CONF_EMAIL]}")
+                self._abort_if_unique_id_configured()
+                return self.finish_flow()
+            except BadCredentialsException:
+                errors["base"] = "invalid_auth"
+            except AADrinkServiceException:
+                errors["base"] = "service_error"
+            except Exception as exception:  # noqa: BLE001
+                _LOGGER.debug(exception)
+                errors["base"] = "unknown"
+
+        fields = {
+            vol.Required(CONF_EMAIL): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.EMAIL, autocomplete="email")
+            ),
+            vol.Required(CONF_PASSWORD): TextSelector(
+                TextSelectorConfig(
+                    type=TextSelectorType.PASSWORD, autocomplete="current-password"
+                )
+            ),
+        }
+        return self.async_show_form(
+            step_id="connection_init",
+            data_schema=vol.Schema(fields),
+            errors=errors,
+        )
+
+    async def async_step_reauth(self, user_input: dict | None = None) -> FlowResult:
+        """Handle reauth."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict | None = None
+    ) -> FlowResult:
+        """Handle reauth confirmation."""
+        errors: dict = {}
+
+        if user_input is not None:
+            try:
+                user_info = await self.async_validate_input(user_input)
+                self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
+                self.new_entry_data |= user_input
+                self.hass.config_entries.async_update_entry(
+                    self._get_reauth_entry(),
+                    data=self.new_data(),
+                    title=self.new_title,
+                )
+                await self.hass.config_entries.async_reload(
+                    self._get_reauth_entry().entry_id
+                )
+                return self.async_abort(reason="reauth_successful")
+            except BadCredentialsException:
+                errors["base"] = "invalid_auth"
+            except AADrinkServiceException:
+                errors["base"] = "service_error"
+            except Exception as exception:  # noqa: BLE001
+                _LOGGER.debug(exception)
+                errors["base"] = "unknown"
+
+        fields = {
+            vol.Required(
+                CONF_EMAIL, default=self._get_reauth_entry().data.get(CONF_EMAIL, "")
+            ): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.EMAIL, autocomplete="email")
+            ),
+            vol.Required(CONF_PASSWORD): TextSelector(
+                TextSelectorConfig(
+                    type=TextSelectorType.PASSWORD, autocomplete="current-password"
+                )
+            ),
+        }
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=vol.Schema(fields),
+            errors=errors,
+        )
