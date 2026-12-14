@@ -26,7 +26,14 @@ async def async_setup_entry(
     coordinator: AADrinkDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
 
     if coordinator.data:
-        item = next((i for i in coordinator.data.values() if i.type == "activities" and i.key.endswith("_claimable")), None)
+        item = next(
+            (
+                i
+                for i in coordinator.data.values()
+                if i.type == "activities" and i.key.endswith("_claimable")
+            ),
+            None,
+        )
         if item:
             async_add_entities([AADrinkClaimButton(coordinator, item)])
 
@@ -34,10 +41,15 @@ async def async_setup_entry(
 class AADrinkClaimButton(AADrinkEntity, ButtonEntity):
     """Button to claim all claimable activities."""
 
-    def __init__(self, coordinator: AADrinkDataUpdateCoordinator, item: AADrinkItem) -> None:
+    def __init__(
+        self, coordinator: AADrinkDataUpdateCoordinator, item: AADrinkItem
+    ) -> None:
         """Initialize the button."""
         from homeassistant.helpers.entity import EntityDescription
-        description = EntityDescription(key="claim_activities", name="Verzilver activiteiten")
+
+        description = EntityDescription(
+            key="claim_activities", name="Verzilver activiteiten"
+        )
         super().__init__(coordinator, description, item)
         self._attr_unique_id = f"{DOMAIN}_claim_activities_{item.device_key}"
         self._attr_name = "Verzilver activiteiten"
@@ -52,5 +64,23 @@ class AADrinkClaimButton(AADrinkEntity, ButtonEntity):
         results = await self.hass.async_add_executor_job(
             self.coordinator.client.claim_activities
         )
-        _LOGGER.debug("[AADrinkClaimButton] Claimed %d activities: %s", len(results), results)
-        await self.coordinator.async_request_refresh()
+        _LOGGER.debug(
+            "[AADrinkClaimButton] Claimed %d activities: %s", len(results), results
+        )
+
+        if results and self.coordinator.data:
+            successful = [
+                r for r in results if isinstance(r, dict) and r.get("success")
+            ]
+            last = next((r for r in reversed(successful)), None)
+            for key, item in self.coordinator.data.items():
+                if item.type == "activities" and key.endswith("_claimable"):
+                    item.state = max(0, (item.state or 0) - len(successful))
+                    item.extra_attributes = {"activiteiten": []}
+                elif item.type == "activities" and key.endswith("_claimed"):
+                    item.state = (item.state or 0) + len(successful)
+                elif item.type == "boost_points" and last:
+                    item.state = int(last["amount_of_coins"])
+            self.coordinator.async_set_updated_data(self.coordinator.data)
+
+        self.hass.async_create_task(self.coordinator.async_request_refresh())
