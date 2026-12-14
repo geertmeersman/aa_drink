@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.3.0](https://github.com/geertmeersman/aa_drink/tree/v1.3.0) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.2.0...v1.3.0)
+
+**Merged pull requests:**
+
+- feat: add translations for EN/NL/FR/DE and use translation\_key for entities [\#7](https://github.com/geertmeersman/aa_drink/pull/7) ([geertmeersman](https://github.com/geertmeersman))
+- feat: add auto-claim blueprint [\#6](https://github.com/geertmeersman/aa_drink/pull/6) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.2.0](https://github.com/geertmeersman/aa_drink/tree/v1.2.0) (2026-12-14)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.1.0...v1.2.0)
