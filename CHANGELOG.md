@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.3.2](https://github.com/geertmeersman/aa_drink/tree/v1.3.2) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.3.1...v1.3.2)
+
+**Merged pull requests:**
+
+- fix: correct release workflow step order and use release-drafter tag output [\#9](https://github.com/geertmeersman/aa_drink/pull/9) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.3.1](https://github.com/geertmeersman/aa_drink/tree/v1.3.1) (2026-12-14)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.3.0...v1.3.1)
