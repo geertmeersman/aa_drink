@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.3.1](https://github.com/geertmeersman/aa_drink/tree/v1.3.1) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.3.0...v1.3.1)
+
+**Merged pull requests:**
+
+- fix: include blueprints directory in release zip [\#8](https://github.com/geertmeersman/aa_drink/pull/8) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.3.0](https://github.com/geertmeersman/aa_drink/tree/v1.3.0) (2026-12-14)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.2.0...v1.3.0)
