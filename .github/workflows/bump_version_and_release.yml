@@ -87,7 +87,10 @@ jobs:
           cd custom_components/${{ github.event.repository.name }}
           zip -r "${{ github.event.repository.name }}.zip" .
           mv "${{ github.event.repository.name }}.zip" ../..
-
+          cd ../..
+          if [ -d "blueprints" ]; then
+            zip -ur "${{ github.event.repository.name }}.zip" blueprints/
+          fi
       - name: 📎 Upload zip to release
         run: |
           gh release upload "${{ steps.semver.outputs.next }}" "${{ github.event.repository.name }}.zip"
