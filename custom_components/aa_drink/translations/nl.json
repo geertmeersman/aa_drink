@@ -1,22 +1,52 @@
 {
   "config": {
-    "step": {
-      "connection_init": {
-        "title": "AA Drink",
-        "description": "Voer je AA Drink inloggegevens in.",
-        "data": {
-          "email": "E-mailadres",
-          "password": "Wachtwoord"
-        }
-      }
+    "abort": {
+      "already_configured": "Account is al geconfigureerd."
     },
     "error": {
       "invalid_auth": "Ongeldige inloggegevens.",
       "service_error": "Servicefout bij AA Drink.",
       "unknown": "Onbekende fout."
     },
-    "abort": {
-      "already_configured": "Account is al geconfigureerd."
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "description": "Voer je AA Drink inloggegevens in.",
+        "title": "AA Drink"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "claim_activities": {
+        "name": "Verzilver activiteiten"
+      }
+    },
+    "sensor": {
+      "activities_claimable": {
+        "name": "Verzilverbare activiteiten"
+      },
+      "activities_claimed": {
+        "name": "Verzilverde activiteiten"
+      },
+      "boost_points": {
+        "name": "Boost Points"
+      },
+      "codes_invalid": {
+        "name": "Ongeldige codes"
+      },
+      "codes_pending": {
+        "name": "Codes in behandeling"
+      },
+      "codes_valid": {
+        "name": "Geldige codes"
+      },
+      "transactions": {
+        "name": "Transacties"
+      }
     }
   }
 }

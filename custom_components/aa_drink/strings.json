@@ -1,0 +1,52 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Account is already configured."
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials.",
+      "service_error": "AA Drink service error.",
+      "unknown": "Unknown error."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        },
+        "description": "Enter your AA Drink login credentials.",
+        "title": "AA Drink"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "claim_activities": {
+        "name": "Claim activities"
+      }
+    },
+    "sensor": {
+      "activities_claimable": {
+        "name": "Claimable activities"
+      },
+      "activities_claimed": {
+        "name": "Claimed activities"
+      },
+      "boost_points": {
+        "name": "Boost Points"
+      },
+      "codes_invalid": {
+        "name": "Invalid codes"
+      },
+      "codes_pending": {
+        "name": "Codes pending"
+      },
+      "codes_valid": {
+        "name": "Valid codes"
+      },
+      "transactions": {
+        "name": "Transactions"
+      }
+    }
+  }
+}

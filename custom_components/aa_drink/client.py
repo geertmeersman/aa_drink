@@ -145,6 +145,7 @@ class AADrinkClient:
             name="Boost Points",
             key=key,
             type="boost_points",
+            translation_key="boost_points",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
@@ -155,14 +156,15 @@ class AADrinkClient:
         transactions = coins.get("data", [])
         key = f"{name_key}_transactions"
         data[key] = AADrinkItem(
-            name="Transacties",
+            name="Transactions",
             key=key,
             type="transactions",
+            translation_key="transactions",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
             state=len(transactions),
-            extra_attributes={"transacties": transactions[:50]},
+            extra_attributes={"transactions": transactions[:50]},
         )
 
         failed_codes = self._get_json(ALL_FAILED_CODES_URL)
@@ -172,9 +174,10 @@ class AADrinkClient:
 
         key = f"{name_key}_codes_pending"
         data[key] = AADrinkItem(
-            name="Codes in behandeling",
+            name="Codes pending",
             key=key,
             type="codes",
+            translation_key="codes_pending",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
@@ -184,9 +187,10 @@ class AADrinkClient:
 
         key = f"{name_key}_codes_valid"
         data[key] = AADrinkItem(
-            name="Geldige codes",
+            name="Valid codes",
             key=key,
             type="codes",
+            translation_key="codes_valid",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
@@ -196,9 +200,10 @@ class AADrinkClient:
 
         key = f"{name_key}_codes_invalid"
         data[key] = AADrinkItem(
-            name="Ongeldige codes",
+            name="Invalid codes",
             key=key,
             type="codes",
+            translation_key="codes_invalid",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
@@ -214,21 +219,23 @@ class AADrinkClient:
 
         key = f"{name_key}_activities_claimable"
         data[key] = AADrinkItem(
-            name="Verzilverbare activiteiten",
+            name="Claimable activities",
             key=key,
             type="activities",
+            translation_key="activities_claimable",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,
             state=len(claimable),
-            extra_attributes={"activiteiten": claimable},
+            extra_attributes={"activities": claimable},
         )
 
         key = f"{name_key}_activities_claimed"
         data[key] = AADrinkItem(
-            name="Verzilverde activiteiten",
+            name="Claimed activities",
             key=key,
             type="activities",
+            translation_key="activities_claimed",
             device_key=device_key,
             device_name=device_name,
             device_model=device_model,

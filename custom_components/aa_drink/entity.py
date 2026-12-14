@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import logging
 from datetime import datetime
+import logging
 
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceEntryType
@@ -21,6 +21,7 @@ class AADrinkEntity(CoordinatorEntity[AADrinkDataUpdateCoordinator]):
     """Base AA Drink entity."""
 
     _attr_attribution = ATTRIBUTION
+    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -34,7 +35,8 @@ class AADrinkEntity(CoordinatorEntity[AADrinkDataUpdateCoordinator]):
         self._item = item
         self._key = item.key
         self._attr_unique_id = f"{DOMAIN}_{item.key}"
-        self._attr_name = item.name
+        if not description.translation_key:
+            self._attr_name = item.name
         self.last_synced = datetime.now()
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(item.device_key))},

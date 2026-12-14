@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import logging
 from collections.abc import Callable
 from dataclasses import dataclass
+import logging
 from typing import Any
 
 from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
@@ -30,7 +30,9 @@ class AADrinkSensorDescription(SensorEntityDescription):
 
 
 SENSOR_DESCRIPTIONS: list[AADrinkSensorDescription] = [
-    AADrinkSensorDescription(key="boost_points", icon="mdi:star-circle", native_unit_of_measurement="pts"),
+    AADrinkSensorDescription(
+        key="boost_points", icon="mdi:star-circle", native_unit_of_measurement="pts"
+    ),
     AADrinkSensorDescription(key="transactions", icon="mdi:history"),
     AADrinkSensorDescription(key="codes", icon="mdi:barcode"),
     AADrinkSensorDescription(key="activities", icon="mdi:run"),
@@ -53,12 +55,19 @@ async def async_setup_entry(
             if description := SUPPORTED_KEYS.get(item.type):
                 sensor_description = AADrinkSensorDescription(
                     key=str(item.key),
-                    name=item.name,
+                    translation_key=item.translation_key or None,
+                    name=item.name if not item.translation_key else None,
                     value_fn=description.value_fn,
                     native_unit_of_measurement=description.native_unit_of_measurement,
                     icon=description.icon,
                 )
-                entities.append(AADrinkSensor(coordinator=coordinator, description=sensor_description, item=item))
+                entities.append(
+                    AADrinkSensor(
+                        coordinator=coordinator,
+                        description=sensor_description,
+                        item=item,
+                    )
+                )
 
         async_add_entities(entities)
 

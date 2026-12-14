@@ -1,0 +1,52 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Konto ist bereits konfiguriert."
+    },
+    "error": {
+      "invalid_auth": "Ung\u00fcltige Anmeldedaten.",
+      "service_error": "AA Drink Servicefehler.",
+      "unknown": "Unbekannter Fehler."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "description": "Geben Sie Ihre AA Drink Anmeldedaten ein.",
+        "title": "AA Drink"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "claim_activities": {
+        "name": "Aktivit\u00e4ten einl\u00f6sen"
+      }
+    },
+    "sensor": {
+      "activities_claimable": {
+        "name": "Einl\u00f6sbare Aktivit\u00e4ten"
+      },
+      "activities_claimed": {
+        "name": "Eingel\u00f6ste Aktivit\u00e4ten"
+      },
+      "boost_points": {
+        "name": "Boost Points"
+      },
+      "codes_invalid": {
+        "name": "Ung\u00fcltige Codes"
+      },
+      "codes_pending": {
+        "name": "Ausstehende Codes"
+      },
+      "codes_valid": {
+        "name": "G\u00fcltige Codes"
+      },
+      "transactions": {
+        "name": "Transaktionen"
+      }
+    }
+  }
+}

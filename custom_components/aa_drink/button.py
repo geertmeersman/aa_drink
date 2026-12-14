@@ -45,14 +45,13 @@ class AADrinkClaimButton(AADrinkEntity, ButtonEntity):
         self, coordinator: AADrinkDataUpdateCoordinator, item: AADrinkItem
     ) -> None:
         """Initialize the button."""
-        from homeassistant.helpers.entity import EntityDescription
+        from homeassistant.components.button import ButtonEntityDescription
 
-        description = EntityDescription(
-            key="claim_activities", name="Verzilver activiteiten"
+        description = ButtonEntityDescription(
+            key="claim_activities", translation_key="claim_activities"
         )
         super().__init__(coordinator, description, item)
         self._attr_unique_id = f"{DOMAIN}_claim_activities_{item.device_key}"
-        self._attr_name = "Verzilver activiteiten"
         self._attr_icon = "mdi:hand-coin"
         self.entity_id = f"button.{DOMAIN}_claim_activities"
 
@@ -76,7 +75,7 @@ class AADrinkClaimButton(AADrinkEntity, ButtonEntity):
             for key, item in self.coordinator.data.items():
                 if item.type == "activities" and key.endswith("_claimable"):
                     item.state = max(0, (item.state or 0) - len(successful))
-                    item.extra_attributes = {"activiteiten": []}
+                    item.extra_attributes = {"activities": []}
                 elif item.type == "activities" and key.endswith("_claimed"):
                     item.state = (item.state or 0) + len(successful)
                 elif item.type == "boost_points" and last:
