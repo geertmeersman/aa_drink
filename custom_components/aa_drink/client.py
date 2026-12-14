@@ -104,7 +104,7 @@ class AADrinkClient:
         """Claim all claimable activities. Returns list of claim results."""
         self.login()
         csrf_token = self._get_csrf_token(DASHBOARD_URL)
-        _LOGGER.debug("[claim_activities] csrf_token=%s", csrf_token)
+        _LOGGER.debug("[claim_activities] csrf_token found: %s", csrf_token is not None)
         callbacks = self._get_json(CALLBACKS_URL)
         claimable = [
             c for c in callbacks if not c.get("claimed") and not c.get("expired", False)
