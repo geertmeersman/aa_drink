@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.0](https://github.com/geertmeersman/aa_drink/tree/v1.2.0) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.1.0...v1.2.0)
+
+**Merged pull requests:**
+
+- feat: optimistic UI update from claim response + background sync [\#5](https://github.com/geertmeersman/aa_drink/pull/5) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.1.0](https://github.com/geertmeersman/aa_drink/tree/v1.1.0) (2026-12-12)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.0.1...v1.1.0)
