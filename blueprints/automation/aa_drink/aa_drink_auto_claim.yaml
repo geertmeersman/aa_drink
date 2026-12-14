@@ -1,22 +1,35 @@
 blueprint:
-  name: AA Drink - Auto verzilver activiteiten
-  description: Verzilvert automatisch activiteiten wanneer er nieuwe verzilverbare activiteiten beschikbaar zijn.
+  name: AA Drink - Auto claim activities
+  description: Automatically claims activities when new claimable activities are available.
   domain: automation
   input:
     claimable_sensor:
-      name: Verzilverbare activiteiten sensor
-      description: De sensor die het aantal verzilverbare activiteiten bijhoudt.
+      name: Claimable activities sensor
+      description: The sensor that tracks the number of claimable activities.
       selector:
         entity:
           integration: aa_drink
           domain: sensor
     claim_button:
-      name: Verzilver knop
-      description: De knop om activiteiten te verzilveren.
+      name: Claim button
+      description: The button to claim activities.
       selector:
         entity:
           integration: aa_drink
           domain: button
+    notify_device:
+      name: Mobile notification (optional)
+      description: Send a notification to a mobile device after claiming.
+      default:
+      selector:
+        device:
+          integration: mobile_app
+    notify_message:
+      name: Notification message
+      description: The notification message. Use {count} as placeholder for the number of claimed activities.
+      default: "{count} activity/activities claimed!"
+      selector:
+        text:
 
 trigger:
   - platform: state
@@ -31,6 +44,17 @@ action:
   - service: button.press
     target:
       entity_id: !input claim_button
+  - if:
+      - condition: template
+        value_template: "{{ notify_device is not none and notify_device != '' }}"
+    then:
+      - service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+        data:
+          title: "AA Drink - Activiteiten verzilverd!"
+          message: >-
+            {{ notify_message | replace('{count}', states(claimable_sensor)) }}
+          data:
+            notification_icon: mdi:hand-coin
 
 mode: single
 max_exceeded: silent
