@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.5.0](https://github.com/geertmeersman/aa_drink/tree/v1.5.0) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.4.0...v1.5.0)
+
+**Merged pull requests:**
+
+- fix: address Frenck review [\#12](https://github.com/geertmeersman/aa_drink/pull/12) ([geertmeersman](https://github.com/geertmeersman))
+- feat: update blueprint if content has changed [\#11](https://github.com/geertmeersman/aa_drink/pull/11) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.4.0](https://github.com/geertmeersman/aa_drink/tree/v1.4.0) (2026-12-14)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.3.2...v1.4.0)
