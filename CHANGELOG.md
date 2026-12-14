@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.4.0](https://github.com/geertmeersman/aa_drink/tree/v1.4.0) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.3.2...v1.4.0)
+
+**Merged pull requests:**
+
+- feat: auto-install blueprints to HA blueprints folder on startup [\#10](https://github.com/geertmeersman/aa_drink/pull/10) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.3.2](https://github.com/geertmeersman/aa_drink/tree/v1.3.2) (2026-12-14)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.3.1...v1.3.2)
