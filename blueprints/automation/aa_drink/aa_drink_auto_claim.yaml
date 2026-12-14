@@ -1,0 +1,36 @@
+blueprint:
+  name: AA Drink - Auto verzilver activiteiten
+  description: Verzilvert automatisch activiteiten wanneer er nieuwe verzilverbare activiteiten beschikbaar zijn.
+  domain: automation
+  input:
+    claimable_sensor:
+      name: Verzilverbare activiteiten sensor
+      description: De sensor die het aantal verzilverbare activiteiten bijhoudt.
+      selector:
+        entity:
+          integration: aa_drink
+          domain: sensor
+    claim_button:
+      name: Verzilver knop
+      description: De knop om activiteiten te verzilveren.
+      selector:
+        entity:
+          integration: aa_drink
+          domain: button
+
+trigger:
+  - platform: state
+    entity_id: !input claimable_sensor
+
+condition:
+  - condition: numeric_state
+    entity_id: !input claimable_sensor
+    above: 0
+
+action:
+  - service: button.press
+    target:
+      entity_id: !input claim_button
+
+mode: single
+max_exceeded: silent
