@@ -20,6 +20,7 @@ class AADrinkItem:
     name: str = ""
     key: str = ""
     type: str = ""
+    translation_key: str = ""
     state: str = ""
     device_key: str = ""
     device_name: str = ""

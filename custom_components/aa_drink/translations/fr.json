@@ -1,0 +1,52 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Ce compte est d\u00e9j\u00e0 configur\u00e9."
+    },
+    "error": {
+      "invalid_auth": "Identifiants invalides.",
+      "service_error": "Erreur de service AA Drink.",
+      "unknown": "Erreur inconnue."
+    },
+    "step": {
+      "connection_init": {
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        },
+        "description": "Entrez vos identifiants AA Drink.",
+        "title": "AA Drink"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "claim_activities": {
+        "name": "\u00c9changer les activit\u00e9s"
+      }
+    },
+    "sensor": {
+      "activities_claimable": {
+        "name": "Activit\u00e9s \u00e0 \u00e9changer"
+      },
+      "activities_claimed": {
+        "name": "Activit\u00e9s \u00e9chang\u00e9es"
+      },
+      "boost_points": {
+        "name": "Boost Points"
+      },
+      "codes_invalid": {
+        "name": "Codes invalides"
+      },
+      "codes_pending": {
+        "name": "Codes en attente"
+      },
+      "codes_valid": {
+        "name": "Codes valides"
+      },
+      "transactions": {
+        "name": "Transactions"
+      }
+    }
+  }
+}
