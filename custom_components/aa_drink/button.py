@@ -6,6 +6,7 @@ import logging
 
 from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -35,7 +36,12 @@ async def async_setup_entry(
             None,
         )
         if item:
-            async_add_entities([AADrinkClaimButton(coordinator, item)])
+            async_add_entities(
+                [
+                    AADrinkClaimButton(coordinator, item),
+                    AADrinkRefreshButton(coordinator, item),
+                ]
+            )
 
 
 class AADrinkClaimButton(AADrinkEntity, ButtonEntity):
@@ -83,3 +89,24 @@ class AADrinkClaimButton(AADrinkEntity, ButtonEntity):
             self.coordinator.async_set_updated_data(self.coordinator.data)
 
         self.hass.async_create_task(self.coordinator.async_request_refresh())
+
+
+class AADrinkRefreshButton(AADrinkEntity, ButtonEntity):
+    """Button to trigger a data refresh."""
+
+    def __init__(
+        self, coordinator: AADrinkDataUpdateCoordinator, item: AADrinkItem
+    ) -> None:
+        """Initialize the button."""
+        from homeassistant.components.button import ButtonEntityDescription
+
+        description = ButtonEntityDescription(key="refresh", translation_key="refresh")
+        super().__init__(coordinator, description, item)
+        self._attr_unique_id = f"{DOMAIN}_refresh_{item.device_key}"
+        self._attr_icon = "mdi:refresh"
+        self._attr_entity_category = EntityCategory.CONFIG
+        self.entity_id = f"button.{DOMAIN}_refresh"
+
+    async def async_press(self) -> None:
+        """Trigger a data refresh."""
+        await self.coordinator.async_request_refresh()
