@@ -40,6 +40,11 @@ condition:
     entity_id: !input claimable_sensor
     above: 0
 
+variables:
+  notify_device: !input notify_device
+  notify_message: !input notify_message
+  claimable_sensor: !input claimable_sensor
+
 action:
   - service: button.press
     target:

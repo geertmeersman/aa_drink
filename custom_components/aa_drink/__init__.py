@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 from pathlib import Path
 import shutil
@@ -26,29 +27,60 @@ from .models import AADrinkItem
 
 _LOGGER = logging.getLogger(__name__)
 STORAGE_VERSION = 1
+BLUEPRINT_HASHES_STORAGE_KEY = f"{DOMAIN}_blueprint_hashes"
+
+
+def _md5(path: Path) -> str:
+    """Return the MD5 hex digest of a file."""
+    return hashlib.md5(path.read_bytes()).hexdigest()  # noqa: S324
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Set up AA Drink integration."""
-    await hass.async_add_executor_job(_install_blueprints, hass)
+    store = Store(hass, STORAGE_VERSION, BLUEPRINT_HASHES_STORAGE_KEY)
+    stored_hashes: dict[str, str] = await store.async_load() or {}
+    updated_hashes = await hass.async_add_executor_job(
+        _install_blueprints, hass, stored_hashes
+    )
+    if updated_hashes != stored_hashes:
+        await store.async_save(updated_hashes)
     return True
 
 
-def _install_blueprints(hass: HomeAssistant) -> None:
-    """Copy bundled blueprints to the HA blueprints folder."""
+def _install_blueprints(
+    hass: HomeAssistant, stored_hashes: dict[str, str]
+) -> dict[str, str]:
+    """Copy bundled blueprints to the HA blueprints folder.
+
+    A blueprint is only overwritten when the installed file still matches the
+    hash that was recorded when we last wrote it (i.e. the user has not edited
+    it).  This preserves user customisations while still delivering updates.
+    """
     src = Path(__file__).parent / "blueprints"
     dst = Path(hass.config.config_dir) / "blueprints"
+    hashes = dict(stored_hashes)
     if not src.exists():
-        return
+        return hashes
     for blueprint in src.rglob("*.yaml"):
-        relative = blueprint.relative_to(src)
+        relative = str(blueprint.relative_to(src))
         target = dst / relative
-        if not target.exists() or blueprint.read_bytes() != target.read_bytes():
+        bundled_hash = _md5(blueprint)
+        if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(blueprint, target)
-            _LOGGER.debug("Installed/updated blueprint: %s", relative)
-        else:
+            hashes[relative] = bundled_hash
+            _LOGGER.debug("Installed new blueprint: %s", relative)
+        elif hashes.get(relative) == bundled_hash:
             _LOGGER.debug("Blueprint already up to date, skipping: %s", relative)
+        elif _md5(target) != hashes.get(relative):
+            _LOGGER.warning(
+                "Blueprint %s was modified by the user, skipping update", relative
+            )
+        else:
+            shutil.copy2(blueprint, target)
+            hashes[relative] = bundled_hash
+            _LOGGER.debug("Updated blueprint: %s", relative)
+    return hashes
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
