@@ -73,7 +73,7 @@ def _install_blueprints(
         elif hashes.get(relative) == bundled_hash:
             _LOGGER.debug("Blueprint already up to date, skipping: %s", relative)
         elif _md5(target) != hashes.get(relative):
-            _LOGGER.warning(
+            _LOGGER.debug(
                 "Blueprint %s was modified by the user, skipping update", relative
             )
         else:
