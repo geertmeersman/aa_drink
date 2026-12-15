@@ -32,6 +32,9 @@
     "button": {
       "claim_activities": {
         "name": "\u00c9changer les activit\u00e9s"
+      },
+      "refresh": {
+        "name": "Actualiser"
       }
     },
     "sensor": {

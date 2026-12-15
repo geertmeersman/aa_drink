@@ -32,6 +32,9 @@
     "button": {
       "claim_activities": {
         "name": "Verzilver activiteiten"
+      },
+      "refresh": {
+        "name": "Vernieuwen"
       }
     },
     "sensor": {
