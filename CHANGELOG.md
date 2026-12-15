@@ -1,12 +1,20 @@
 # Changelog
 
-## [v1.6.1](https://github.com/geertmeersman/aa_drink/tree/v1.6.1) (2026-12-15)
+## [v1.6.2](https://github.com/geertmeersman/aa_drink/tree/v1.6.2) (2026-12-15)
 
-[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.0...v1.6.1)
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.0...v1.6.2)
+
+**Merged pull requests:**
+
+- fix: log blueprint user-edit skip as debug instead of warning [\#15](https://github.com/geertmeersman/aa_drink/pull/15) ([geertmeersman](https://github.com/geertmeersman))
 
 ## [v1.6.0](https://github.com/geertmeersman/aa_drink/tree/v1.6.0) (2026-12-15)
 
-[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.5.0...v1.6.0)
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.1...v1.6.0)
+
+## [v1.6.1](https://github.com/geertmeersman/aa_drink/tree/v1.6.1) (2026-12-15)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.5.0...v1.6.1)
 
 **Merged pull requests:**
 
