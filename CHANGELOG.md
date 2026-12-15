@@ -1,5 +1,18 @@
 # Changelog
 
+## [v1.6.1](https://github.com/geertmeersman/aa_drink/tree/v1.6.1) (2026-12-15)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.0...v1.6.1)
+
+## [v1.6.0](https://github.com/geertmeersman/aa_drink/tree/v1.6.0) (2026-12-15)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.5.0...v1.6.0)
+
+**Merged pull requests:**
+
+- feat: add refresh button to trigger data update [\#14](https://github.com/geertmeersman/aa_drink/pull/14) ([geertmeersman](https://github.com/geertmeersman))
+- fix: preserve user-edited blueprints on update [\#13](https://github.com/geertmeersman/aa_drink/pull/13) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.5.0](https://github.com/geertmeersman/aa_drink/tree/v1.5.0) (2026-12-14)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.4.0...v1.5.0)
