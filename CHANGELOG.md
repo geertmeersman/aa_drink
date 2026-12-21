@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.6.3](https://github.com/geertmeersman/aa_drink/tree/v1.6.3) (2026-12-21)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.2...v1.6.3)
+
+**Merged pull requests:**
+
+- fix: add async\_remove\_entry to clean up store when config entry is deleted [\#16](https://github.com/geertmeersman/aa_drink/pull/16) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v1.6.2](https://github.com/geertmeersman/aa_drink/tree/v1.6.2) (2026-12-15)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.0...v1.6.2)
