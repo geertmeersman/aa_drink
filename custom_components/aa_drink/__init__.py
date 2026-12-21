@@ -117,6 +117,14 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return unload_ok
 
 
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove a config entry and clean up stored data."""
+    store = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}.data")
+    await store.async_remove()
+    blueprint_store = Store(hass, STORAGE_VERSION, BLUEPRINT_HASHES_STORAGE_KEY)
+    await blueprint_store.async_remove()
+
+
 class AADrinkDataUpdateCoordinator(DataUpdateCoordinator):
     """Data update coordinator for AA Drink."""
 
