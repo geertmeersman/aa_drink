@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.6.4](https://github.com/geertmeersman/aa_drink/tree/v1.6.4) (2026-12-28)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.3...v1.6.4)
+
+**Merged pull requests:**
+
+- fix: prevent swallowing AbortFlow and handle 429/5xx during login [\#18](https://github.com/geertmeersman/aa_drink/pull/18) ([geertmeersman](https://github.com/geertmeersman))
+- chore\(deps\): bump release-drafter/release-drafter from 7 to 8 [\#17](https://github.com/geertmeersman/aa_drink/pull/17) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [v1.6.3](https://github.com/geertmeersman/aa_drink/tree/v1.6.3) (2026-12-21)
 
 [Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.2...v1.6.3)
@@ -10,19 +19,19 @@
 
 ## [v1.6.2](https://github.com/geertmeersman/aa_drink/tree/v1.6.2) (2026-12-15)
 
-[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.0...v1.6.2)
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.1...v1.6.2)
 
 **Merged pull requests:**
 
 - fix: log blueprint user-edit skip as debug instead of warning [\#15](https://github.com/geertmeersman/aa_drink/pull/15) ([geertmeersman](https://github.com/geertmeersman))
 
-## [v1.6.0](https://github.com/geertmeersman/aa_drink/tree/v1.6.0) (2026-12-15)
-
-[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.1...v1.6.0)
-
 ## [v1.6.1](https://github.com/geertmeersman/aa_drink/tree/v1.6.1) (2026-12-15)
 
-[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.5.0...v1.6.1)
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.6.0...v1.6.1)
+
+## [v1.6.0](https://github.com/geertmeersman/aa_drink/tree/v1.6.0) (2026-12-15)
+
+[Full Changelog](https://github.com/geertmeersman/aa_drink/compare/v1.5.0...v1.6.0)
 
 **Merged pull requests:**
 
