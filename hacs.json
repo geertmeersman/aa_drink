@@ -1,5 +1,6 @@
 {
   "filename": "aa_drink.zip",
+  "homeassistant": "2026.12.0",
   "name": "AA Drink",
   "render_readme": true,
   "zip_release": true
