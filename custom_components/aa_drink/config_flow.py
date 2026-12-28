@@ -194,11 +194,6 @@ class AADrinkConfigFlow(AADrinkCommonFlow, ConfigFlow, domain=DOMAIN):
             user_input = self.new_data() | user_input
             try:
                 user_info = await self.async_validate_input(user_input)
-                self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
-                self.new_entry_data |= user_input
-                await self.async_set_unique_id(f"{DOMAIN}_{user_input[CONF_EMAIL]}")
-                self._abort_if_unique_id_configured()
-                return self.finish_flow()
             except BadCredentialsException:
                 errors["base"] = "invalid_auth"
             except AADrinkServiceException:
@@ -206,6 +201,12 @@ class AADrinkConfigFlow(AADrinkCommonFlow, ConfigFlow, domain=DOMAIN):
             except Exception as exception:  # noqa: BLE001
                 _LOGGER.debug(exception)
                 errors["base"] = "unknown"
+            else:
+                self.new_title = user_info.get("name") or user_input[CONF_EMAIL]
+                self.new_entry_data |= user_input
+                await self.async_set_unique_id(f"{DOMAIN}_{user_input[CONF_EMAIL]}")
+                self._abort_if_unique_id_configured()
+                return self.finish_flow()
 
         fields = {
             vol.Required(CONF_EMAIL): TextSelector(

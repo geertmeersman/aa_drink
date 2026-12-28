@@ -50,6 +50,11 @@ class AADrinkClient:
         self.session.headers.update(BASE_HEADERS)
 
         r = self.session.get(LOGIN_URL, timeout=REQUEST_TIMEOUT)
+        if r.status_code == 429 or r.status_code >= 500:
+            raise AADrinkServiceException(
+                f"Login page unavailable: HTTP {r.status_code}"
+            )
+
         soup = BeautifulSoup(r.text, "html.parser")
         token_el = soup.find("input", {"name": "_token"})
         if not token_el:
@@ -65,6 +70,10 @@ class AADrinkClient:
             timeout=REQUEST_TIMEOUT,
             allow_redirects=True,
         )
+        if r2.status_code == 429 or r2.status_code >= 500:
+            raise AADrinkServiceException(
+                f"Login request failed: HTTP {r2.status_code}"
+            )
 
         if r2.url == LOGIN_URL:
             raise BadCredentialsException("Login failed: redirected back to login page")
